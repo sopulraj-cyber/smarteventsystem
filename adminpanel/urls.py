@@ -2,24 +2,29 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # Admin Dashboard
+    path("", views.dashboard, name="admin_dashboard"),
 
-    path('', views.dashboard, name='admin_dashboard'),
+    # Add Event
+    path("add-event/", views.add_event, name="add_event"),
 
-    path('add-event/', views.add_event, name='add_event'),
+    # Manage Events
+    path("manage-events/", views.manage_events, name="manage_events"),
 
-    path('manage-events/', views.manage_events, name='manage_events'),
+    # Students
+    path("students/", views.students, name="students"),
 
-    path('students/', views.students, name='students'),
-
+    # Edit Event
     path(
-        'delete-event/<int:event_id>/',
-        views.delete_event,
-        name='delete_event'
+        "edit-event/<int:event_id>/",
+        views.edit_event,
+        name="edit_event",
     ),
 
+    # Delete Event
     path(
-        'edit-event/<int:event_id>/',
-        views.edit_event,
-        name='edit_event'
+        "delete-event/<int:event_id>/",
+        views.delete_event,
+        name="delete_event",
     ),
 ]

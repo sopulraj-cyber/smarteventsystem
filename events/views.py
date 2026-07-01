@@ -237,6 +237,12 @@ def login_page(request):
 
             if user is not None:
                 login(request, user)
+
+                # Admin / Staff user
+                if user.is_staff:
+                    return redirect("admin_dashboard")
+
+                # Normal user
                 return redirect("home")
 
             messages.error(request, "Invalid Username or Password")

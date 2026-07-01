@@ -1,0 +1,12 @@
+project/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+media/
+*.sqlite3
+
+.env
+
+.vscode/
+.idea/
